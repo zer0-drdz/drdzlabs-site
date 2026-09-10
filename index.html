@@ -48,10 +48,14 @@
     filter:drop-shadow(0 0 28px rgba(255,181,46,.18))}
   .lede{margin:0 auto 34px;max-width:640px;font-size:clamp(17px,2.2vw,20px);line-height:1.5;color:var(--ink);font-weight:500;opacity:.92}
 
-  .tminus{display:inline-flex;align-items:baseline;gap:14px;margin:-10px auto 26px;padding:9px 18px;border-radius:10px;border:1px solid var(--edge);background:var(--glass);
+  .code{margin:0 auto 22px;font-family:var(--mono);font-weight:500;font-size:clamp(20px,3.4vw,30px);letter-spacing:.42em;color:var(--ink);
+    text-shadow:0 0 22px rgba(255,217,122,.22)}
+  .code .z{color:var(--muted)}
+  .code .s{color:var(--dim);letter-spacing:0;margin:0 .1em}
+
+  .tminus{display:inline-block;margin:0 auto 28px;padding:10px 22px;border-radius:10px;border:1px solid var(--edge);background:var(--glass);
     backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-family:var(--mono)}
-  .tminus .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
-  .tminus b{font-weight:500;font-size:clamp(15px,2.4vw,19px);letter-spacing:.06em;color:var(--gold);font-variant-numeric:tabular-nums;text-shadow:0 0 18px rgba(255,181,46,.28)}
+  .tminus b{font-weight:500;font-size:clamp(17px,2.8vw,22px);letter-spacing:.08em;color:var(--gold);font-variant-numeric:tabular-nums;text-shadow:0 0 18px rgba(255,181,46,.28)}
 
   /* HUD frame */
   .hud{position:relative;margin:0 auto;padding:12px;border-radius:16px;border:1px solid var(--edge);
@@ -104,9 +108,9 @@
   <div class="pill"><i></i><b id="since">On Twitch since 2011</b></div>
 
   <h1>DangerZoneLabs</h1>
-  <p class="lede">Zero on air. 002 at the controls.</p>
+  <p class="code" id="code" aria-label="Zero Two, 002"></p>
 
-  <div class="tminus" aria-label="Countdown to New Year's 2100"><span class="k">New Year's 2100 in</span><b id="t2100">--y ---d --:--:--</b></div>
+  <div class="tminus" aria-label="Seconds until New Year's 2100, Pacific time"><b id="t2100">----------.--</b></div>
 
   <div class="hud">
     <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
@@ -135,6 +139,7 @@
   // ---- CONFIG: every link and every fact on the page lives here. ----
   const CHANNEL = 'drdangerzone';
   const SINCE = { year: 2011, month: 'October' };   // Twitch Helix users.created_at = 2011-10-21 (read 2026-09-09)
+  const CODE  = '021002';                             // Zero's line, verbatim (2026-09-09). Put a '/' wherever he wants the divider, e.g. '02/1002'.
   // Descriptive labels, not platform names. Platform goes in the hover title / aria-label only. Empty url = not rendered.
   // color = the platform's brand color (chip tint + dot). TikTok carries its two-color pair.
   const ELSEWHERE = [
@@ -156,21 +161,20 @@
     let i = 0; (function tick(){ if (i <= text.length) { el.textContent = text.slice(0, i++); setTimeout(tick, 42); } })();
   })();
 
-  // Countdown to New Year's 2100, Pacific time (2100-01-01 00:00 PST = 08:00 UTC).
-  // Full years = calendar years after the next Jan 1; the remainder is the exact time to that next Jan 1.
+  // The code line. Zeros dim, the rest bright; '/' renders as a divider. Edit CODE to move or drop the slash.
   (function () {
-    const el = document.getElementById('t2100'), pad = n => String(n).padStart(2, '0');
-    (function tick(){
-      const now = new Date();
-      const laYear = Number(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', year: 'numeric' }).format(now));
-      const nextJan1 = Date.UTC(laYear + 1, 0, 1, 8, 0, 0);
-      const years = 2100 - (laYear + 1);
-      let s = Math.max(0, Math.floor((nextJan1 - now.getTime()) / 1000));
-      const d = Math.floor(s / 86400); s -= d * 86400;
-      const h = Math.floor(s / 3600);  s -= h * 3600;
-      const m = Math.floor(s / 60);    s -= m * 60;
-      el.textContent = years + 'y ' + d + 'd ' + pad(h) + ':' + pad(m) + ':' + pad(s);
-      setTimeout(tick, 1000);
+    const el = document.getElementById('code');
+    el.innerHTML = [...CODE].map(ch => ch === '0' ? '<span class="z">0</span>' : ch === '/' ? '<span class="s">/</span>' : ch).join('');
+  })();
+
+  // Seconds until New Year's 2100, Pacific time (2100-01-01 00:00 PST = 08:00 UTC). No label, hundredths, every frame.
+  (function () {
+    const el = document.getElementById('t2100'), target = Date.UTC(2100, 0, 1, 8, 0, 0);
+    let last = '';
+    (function frame(){
+      const s = Math.max(0, (target - Date.now()) / 1000).toFixed(2);
+      if (s !== last) { el.textContent = s; last = s; }
+      requestAnimationFrame(frame);
     })();
   })();
 
