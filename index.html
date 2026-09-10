@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DangerZoneLabs</title>
+<meta name="description" content="DangerZoneLabs. One person, one AI operations layer, one channel that never goes dark. Live on Twitch 24/7 for 100 days.">
+<meta property="og:title" content="DangerZoneLabs">
+<meta property="og:description" content="Live on Twitch 24/7 for 100 days. One person, one AI operations layer, one channel that never goes dark.">
+<meta property="og:url" content="https://drdzlabs.com/">
+<meta name="theme-color" content="#0c0b08">
+<style>
+  :root{
+    --bg:#0c0b08; --ink:#fffdf2; --muted:#b8b09a; --gold:#ffd97a; --amber:#ffb52e; --line:#2a2618;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:'Segoe UI Variable Display','Segoe UI',system-ui,-apple-system,sans-serif;}
+  a{color:var(--gold);text-decoration:none}
+  a:hover{color:var(--amber)}
+  main{max-width:880px;margin:0 auto;padding:40px 20px 56px}
+  header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px;margin-bottom:22px}
+  .wordmark{font-family:'Bahnschrift','DIN Alternate','Roboto Condensed','Arial Narrow',sans-serif;
+    font-size:clamp(26px,4.5vw,36px);letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin:0}
+  .day{font-family:'Cascadia Mono','Consolas',ui-monospace,monospace;font-size:15px;color:var(--muted)}
+  .day b{color:var(--ink);font-weight:600}
+  .player{position:relative;width:100%;aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 34px}
+  .btn{display:inline-block;padding:12px 20px;border-radius:6px;font-weight:600;font-size:15px;letter-spacing:.02em;border:1px solid var(--gold)}
+  .btn.primary{background:var(--gold);color:#141106}
+  .btn.primary:hover{background:var(--amber);color:#141106}
+  .btn.ghost{color:var(--gold)}
+  .btn.ghost:hover{border-color:var(--amber)}
+  p.lede{font-size:18px;line-height:1.5;color:var(--ink);margin:0 0 30px;max-width:640px}
+  .socials{display:flex;flex-wrap:wrap;gap:8px 22px;padding-top:22px;border-top:1px solid var(--line);font-size:15px}
+  .socials a{color:var(--muted)} .socials a:hover{color:var(--gold)}
+  footer{margin-top:44px;font-size:13px;color:var(--muted)}
+  footer span{color:var(--gold)}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1 class="wordmark">DangerZoneLabs</h1>
+    <div class="day" id="day">Live 24/7 for 100 days</div>
+  </header>
+
+  <div class="player" id="player"></div>
+
+  <div class="cta">
+    <a class="btn primary" href="https://www.twitch.tv/subs/drdangerzone" target="_blank" rel="noopener">Subscribe on Twitch</a>
+    <a class="btn ghost" href="https://www.twitch.tv/drdangerzone" target="_blank" rel="noopener">Watch on Twitch</a>
+  </div>
+
+  <p class="lede">One person, one AI operations layer, one channel that never goes dark. Live on Twitch around the clock for 100 consecutive days, from July 21, 2026.</p>
+
+  <nav class="socials" id="socials" aria-label="Elsewhere"></nav>
+
+  <footer>Dr. DangerZone <span>&middot;</span> San Francisco <span>&middot;</span> <a href="mailto:zer0@drdzlabs.com">zer0@drdzlabs.com</a></footer>
+</main>
+
+<script>
+  // ---- CONFIG: every link on the page lives here. Empty url = link not rendered. ----
+  const CHANNEL = 'drdangerzone';
+  const RUN_START_PT = Date.UTC(2026, 6, 21, 7, 0, 0); // Day 1 = 2026-07-21 00:00 PDT
+  const RUN_DAYS = 100;
+  const SOCIALS = [
+    { name: 'Twitch',   url: 'https://www.twitch.tv/drdangerzone' },
+    { name: 'YouTube',  url: 'https://www.youtube.com/@DangerZoneLabs' },
+    { name: 'TikTok',   url: '' },   // TODO Zero: account "Danger Zone Labs" - paste the profile URL
+    { name: 'LinkedIn', url: '' },   // TODO Zero: personal profile URL
+    { name: 'Facebook', url: '' },   // TODO Zero: personal profile URL
+  ];
+  // Twitch requires every host that embeds the player to be listed as a parent.
+  const PARENTS = ['drdzlabs.com', 'www.drdzlabs.com', 'zer0-drdz.github.io', 'localhost', '127.0.0.1'];
+
+  // Day counter
+  (function () {
+    const day = Math.floor((Date.now() - RUN_START_PT) / 86400000) + 1;
+    const el = document.getElementById('day');
+    if (day < 1) el.textContent = 'Live 24/7 for 100 days, from July 21';
+    else if (day <= RUN_DAYS) el.innerHTML = 'Live 24/7 &middot; <b>Day ' + day + '</b> of ' + RUN_DAYS;
+    else el.innerHTML = '<b>' + RUN_DAYS + ' days</b> live, July 21 to October 28, 2026';
+  })();
+
+  // Player
+  (function () {
+    const p = PARENTS.map(h => 'parent=' + encodeURIComponent(h)).join('&');
+    const f = document.createElement('iframe');
+    f.src = 'https://player.twitch.tv/?channel=' + CHANNEL + '&' + p + '&muted=true&autoplay=true';
+    f.allowFullscreen = true; f.setAttribute('allow', 'autoplay; fullscreen'); f.title = 'DangerZone live on Twitch';
+    document.getElementById('player').appendChild(f);
+  })();
+
+  // Socials (only the ones with a URL)
+  (function () {
+    const nav = document.getElementById('socials');
+    SOCIALS.filter(s => s.url).forEach(s => {
+      const a = document.createElement('a'); a.href = s.url; a.textContent = s.name;
+      a.target = '_blank'; a.rel = 'noopener'; nav.appendChild(a);
+    });
+  })();
+</script>
+</body>
+</html>
