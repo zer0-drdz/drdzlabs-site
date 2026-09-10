@@ -17,6 +17,12 @@ once there is more than one feed). Zero wants the perpetual-broadcast wording wo
 placeholder. Future direction he raised: a second feed (the 002 stream) and a viewer-selectable multi-camera
 grid. Page side is a `FEEDS` array + a toggle; the cost is rig-side (one encode + upload per live channel).
 
+v3.3 (same evening): no "one" in the lede (Zero: "I'm zero, and I'm not one yet"). Lede = "Zero on air. 002 at the
+controls." Boot line = "> welcome to the DangerZone" (brand phrase). "The stream continues…" (the Lab Log end card,
+same gold ramp) sits under the links. Chips are tinted with each platform's brand color (dot + border + hover;
+TikTok carries its cyan/pink pair). Countdown to New Year's 2100 (Pacific) above the feed: full calendar years
+after the next Jan 1, then exact days/hh:mm:ss to that Jan 1.
+
 ## What is here
 - `index.html` — the whole site. One file, no build step. Every link and fact lives in the CONFIG block at the
   top of the script (`CHANNEL`, `SINCE`, `ELSEWHERE`, `PARENTS`); an empty `url` means the chip is not

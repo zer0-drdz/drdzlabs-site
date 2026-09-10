@@ -48,6 +48,11 @@
     filter:drop-shadow(0 0 28px rgba(255,181,46,.18))}
   .lede{margin:0 auto 34px;max-width:640px;font-size:clamp(17px,2.2vw,20px);line-height:1.5;color:var(--ink);font-weight:500;opacity:.92}
 
+  .tminus{display:inline-flex;align-items:baseline;gap:14px;margin:-10px auto 26px;padding:9px 18px;border-radius:10px;border:1px solid var(--edge);background:var(--glass);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-family:var(--mono)}
+  .tminus .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .tminus b{font-weight:500;font-size:clamp(15px,2.4vw,19px);letter-spacing:.06em;color:var(--gold);font-variant-numeric:tabular-nums;text-shadow:0 0 18px rgba(255,181,46,.28)}
+
   /* HUD frame */
   .hud{position:relative;margin:0 auto;padding:12px;border-radius:16px;border:1px solid var(--edge);
     background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
@@ -75,10 +80,15 @@
   .btn.ghost:hover{transform:translateY(-1px);border-color:var(--edge-hot)}
 
   .elsewhere{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-  .chip{display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:500;color:var(--muted);
-    border:1px solid rgba(255,255,255,.08);background:var(--glass);transition:color .18s,border-color .18s,transform .18s}
-  .chip:hover{color:var(--ink);border-color:var(--edge-hot);transform:translateY(-1px)}
-  .chip svg{width:12px;height:12px;opacity:.55}
+  .chip{--c:#ffd97a;--c2:var(--c);display:inline-flex;align-items:center;gap:10px;padding:11px 18px 11px 14px;border-radius:999px;font-size:14px;font-weight:500;color:var(--ink);
+    border:1px solid color-mix(in srgb,var(--c) 42%,transparent);background:color-mix(in srgb,var(--c) 9%,transparent);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.05);transition:border-color .18s,background .18s,transform .18s,box-shadow .18s}
+  .chip::before{content:"";width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--c),var(--c2));box-shadow:0 0 10px color-mix(in srgb,var(--c) 70%,transparent)}
+  .chip:hover{border-color:var(--c);background:color-mix(in srgb,var(--c) 18%,transparent);transform:translateY(-1px);box-shadow:0 8px 26px color-mix(in srgb,var(--c) 22%,transparent)}
+  .chip svg{width:12px;height:12px;opacity:.6}
+
+  .continues{margin:46px auto 0;font-family:'Bahnschrift','DIN Alternate','Roboto Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:15px;letter-spacing:.22em;text-transform:uppercase;
+    background:linear-gradient(90deg,#FFECB2,#F0C878,#CD9B46);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(240,200,120,.25))}
 
   footer{margin-top:64px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
   footer a{color:var(--muted);text-transform:none;letter-spacing:0} footer a:hover{color:var(--gold)}
@@ -94,7 +104,9 @@
   <div class="pill"><i></i><b id="since">On Twitch since 2011</b></div>
 
   <h1>DangerZoneLabs</h1>
-  <p class="lede">One person, one AI, always on air.</p>
+  <p class="lede">Zero on air. 002 at the controls.</p>
+
+  <div class="tminus" aria-label="Countdown to New Year's 2100"><span class="k">New Year's 2100 in</span><b id="t2100">--y ---d --:--:--</b></div>
 
   <div class="hud">
     <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
@@ -113,6 +125,8 @@
 
   <nav class="elsewhere" id="elsewhere" aria-label="Elsewhere"></nav>
 
+  <div class="continues">The stream continues&hellip;</div>
+
   <footer>Interface 002<span class="dot">&middot;</span><span style="text-transform:none;letter-spacing:.02em">DrDangerZone</span><span class="dot">&middot;</span>San Francisco<span class="dot">&middot;</span><a href="mailto:zer0@drdzlabs.com">zer0@drdzlabs.com</a></footer>
 </main>
 
@@ -122,11 +136,12 @@
   const CHANNEL = 'drdangerzone';
   const SINCE = { year: 2011, month: 'October' };   // Twitch Helix users.created_at = 2011-10-21 (read 2026-09-09)
   // Descriptive labels, not platform names. Platform goes in the hover title / aria-label only. Empty url = not rendered.
+  // color = the platform's brand color (chip tint + dot). TikTok carries its two-color pair.
   const ELSEWHERE = [
-    { label: 'The live stream',       platform: 'Twitch',   url: 'https://www.twitch.tv/drdangerzone' },
-    { label: 'Episodes and lab logs', platform: 'YouTube',  url: 'https://www.youtube.com/@DangerZoneLabs' },
-    { label: 'Short clips',           platform: 'TikTok',   url: 'https://www.tiktok.com/@dangerzonelabs' },   // handle per TikTok's own emails to zer0@ ("Hey dangerzonelabs"), 2026-09-09
-    { label: 'Professional profile',  platform: 'LinkedIn', url: 'https://www.linkedin.com/in/jwoodblack' },   // slug from Zero, 2026-09-09
+    { label: 'The live stream',       platform: 'Twitch',   color: '#9146FF',                  url: 'https://www.twitch.tv/drdangerzone' },
+    { label: 'Episodes and lab logs', platform: 'YouTube',  color: '#FF0033',                  url: 'https://www.youtube.com/@DangerZoneLabs' },
+    { label: 'Short clips',           platform: 'TikTok',   color: '#25F4EE', color2: '#FE2C55', url: 'https://www.tiktok.com/@dangerzonelabs' },   // handle per TikTok's own emails to zer0@ ("Hey dangerzonelabs"), 2026-09-09
+    { label: 'Professional profile',  platform: 'LinkedIn', color: '#0A66C2',                  url: 'https://www.linkedin.com/in/jwoodblack' },   // slug from Zero, 2026-09-09
   ];
   // Twitch requires every host that embeds the player to be listed as a parent.
   const PARENTS = ['drdzlabs.com', 'www.drdzlabs.com', 'zer0-drdz.github.io', 'localhost', '127.0.0.1'];
@@ -137,8 +152,26 @@
 
   // Boot line: flavor, not a claim.
   (function () {
-    const el = document.getElementById('boot'), text = '> interface online';
+    const el = document.getElementById('boot'), text = '> welcome to the DangerZone';
     let i = 0; (function tick(){ if (i <= text.length) { el.textContent = text.slice(0, i++); setTimeout(tick, 42); } })();
+  })();
+
+  // Countdown to New Year's 2100, Pacific time (2100-01-01 00:00 PST = 08:00 UTC).
+  // Full years = calendar years after the next Jan 1; the remainder is the exact time to that next Jan 1.
+  (function () {
+    const el = document.getElementById('t2100'), pad = n => String(n).padStart(2, '0');
+    (function tick(){
+      const now = new Date();
+      const laYear = Number(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', year: 'numeric' }).format(now));
+      const nextJan1 = Date.UTC(laYear + 1, 0, 1, 8, 0, 0);
+      const years = 2100 - (laYear + 1);
+      let s = Math.max(0, Math.floor((nextJan1 - now.getTime()) / 1000));
+      const d = Math.floor(s / 86400); s -= d * 86400;
+      const h = Math.floor(s / 3600);  s -= h * 3600;
+      const m = Math.floor(s / 60);    s -= m * 60;
+      el.textContent = years + 'y ' + d + 'd ' + pad(h) + ':' + pad(m) + ':' + pad(s);
+      setTimeout(tick, 1000);
+    })();
   })();
 
   // Local clock, San Francisco.
@@ -173,6 +206,7 @@
       const a = document.createElement('a');
       a.className = 'chip'; a.href = s.url; a.target = '_blank'; a.rel = 'noopener';
       a.title = s.platform; a.setAttribute('aria-label', s.label + ' on ' + s.platform);
+      a.style.setProperty('--c', s.color); a.style.setProperty('--c2', s.color2 || s.color);
       a.innerHTML = s.label + arrow; nav.appendChild(a);
     });
   })();
