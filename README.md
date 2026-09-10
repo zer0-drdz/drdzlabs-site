@@ -3,9 +3,17 @@
 Zero's brief (2026-09-09, verbatim): "all I really want in the website is maybe shit that directs to our
 socials and maybe an embedded Twitch stream with the ability for people to subscribe. Pretty minimalist."
 
+Amendments (Zero, same evening, v2): NO "100 days" anywhere — the run counter is his private tracking, not
+the story; the goal is open-ended, so nothing on the page signals a countdown. Anchor on when the channel
+was made instead (Helix `created_at` 2011-10-21 → "On Twitch since October 2011"). Everything centered,
+"new-era AI tech" glossy. Buttons say "Subscribe to the stream" / "Watch the stream" (still redirect to
+Twitch). The socials row uses descriptive labels ("The live stream", "Short clips"), not platform names;
+the platform lives in the hover title / aria-label. Facebook dropped.
+
 ## What is here
-- `index.html` — the whole site. One file, no build step. Every link lives in the `SOCIALS` config at the
-  top of the script block; an empty `url` means the link is not rendered (no broken links ship).
+- `index.html` — the whole site. One file, no build step. Every link and fact lives in the CONFIG block at the
+  top of the script (`CHANNEL`, `SINCE`, `ELSEWHERE`, `PARENTS`); an empty `url` means the chip is not
+  rendered (no broken links ship). Loads the Inter font from Google Fonts; falls back to system-ui.
 - `CNAME` — tells GitHub Pages the custom domain. `.nojekyll` — serve the file as-is.
 
 ## Where the domain sits (verified 2026-09-09 via RDAP + DNS)
