@@ -59,3 +59,16 @@ Verified at 1280x900: the Subscribe button sits above the fold.
 v3.7: "Subscribe Now" is flanked by the drdangVIP sub emote (the gold "Z VIP" DZL casino chip, tier-3 sub emote per
 Helix `chat/emotes`), served locally from `assets/drdangVIP.png` (112px source, rendered at 30px) rather than
 hotlinked from Twitch's CDN, so the site keeps its face if the emote is ever re-uploaded.
+
+## DNS snapshot BEFORE the GitHub cutover (read live via 8.8.8.8, 2026-09-09 ~18:30 PT) — the rollback record
+Squarespace defaults (the parking page; safe to delete, restorable by re-adding these or via the panel's
+"reset to defaults" control):
+- A     @    198.185.159.144
+- A     @    198.185.159.145
+- A     @    198.49.23.144
+- A     @    198.49.23.145
+- CNAME www  ext-sq.squarespace.com
+- HTTPS @    (Squarespace-added; present in the panel, not returned by public resolvers)
+Keep, never touch (email):
+- MX    @    1 smtp.google.com
+- TXT   @    v=spf1 include:_spf.google.com ~all
