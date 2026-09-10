@@ -55,3 +55,7 @@ the footer. "Watch the stream" removed (it duplicated the LIVE NOW chip); replac
 button. `DISCORD` = https://discord.gg/gQPdDVF4JF (never-expire invite from Zero 09-09; resolves to "DangerZone
 Laboratories", verified via the invite API, expires_at null). Chip wording: LIVE NOW · Episodes and Lab Logs · Short Clips · Professional Profile.
 Verified at 1280x900: the Subscribe button sits above the fold.
+
+v3.7: "Subscribe Now" is flanked by the drdangVIP sub emote (the gold "Z VIP" DZL casino chip, tier-3 sub emote per
+Helix `chat/emotes`), served locally from `assets/drdangVIP.png` (112px source, rendered at 30px) rather than
+hotlinked from Twitch's CDN, so the site keeps its face if the emote is ever re-uploaded.
