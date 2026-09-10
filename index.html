@@ -43,7 +43,7 @@
   .pill b{color:var(--ink);font-weight:500}
   .pill span{color:var(--dim)}
 
-  h1{margin:24px 0 12px;font-size:clamp(42px,7.6vw,80px);line-height:.98;font-weight:800;letter-spacing:-.04em;
+  h1{margin:22px 0 10px;padding:0 .04em .14em;font-size:clamp(42px,7.6vw,80px);line-height:1.08;font-weight:800;letter-spacing:-.04em;
     background:linear-gradient(180deg,var(--cream) 0%,var(--gold) 52%,var(--amber) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
     filter:drop-shadow(0 0 28px rgba(255,181,46,.18))}
   .lede{margin:0 auto 34px;max-width:640px;font-size:clamp(17px,2.2vw,20px);line-height:1.5;color:var(--ink);font-weight:500;opacity:.92}
@@ -91,10 +91,10 @@
 <main>
   <div class="boot" id="boot" aria-hidden="true"></div>
 
-  <div class="pill"><i></i><b id="since">On Twitch since 2011</b><span>&middot;</span>Live around the clock</div>
+  <div class="pill"><i></i><b id="since">On Twitch since 2011</b></div>
 
   <h1>DangerZoneLabs</h1>
-  <p class="lede">One person, one AI operations layer, one channel that never goes dark.</p>
+  <p class="lede">One person, one AI, always on air.</p>
 
   <div class="hud">
     <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
@@ -113,7 +113,7 @@
 
   <nav class="elsewhere" id="elsewhere" aria-label="Elsewhere"></nav>
 
-  <footer>Interface 002<span class="dot">&middot;</span>Dr. DangerZone<span class="dot">&middot;</span>San Francisco<span class="dot">&middot;</span><a href="mailto:zer0@drdzlabs.com">zer0@drdzlabs.com</a></footer>
+  <footer>Interface 002<span class="dot">&middot;</span><span style="text-transform:none;letter-spacing:.02em">DrDangerZone</span><span class="dot">&middot;</span>San Francisco<span class="dot">&middot;</span><a href="mailto:zer0@drdzlabs.com">zer0@drdzlabs.com</a></footer>
 </main>
 
 <script src="https://player.twitch.tv/js/embed/v1.js"></script>
@@ -125,7 +125,7 @@
   const ELSEWHERE = [
     { label: 'The live stream',       platform: 'Twitch',   url: 'https://www.twitch.tv/drdangerzone' },
     { label: 'Episodes and lab logs', platform: 'YouTube',  url: 'https://www.youtube.com/@DangerZoneLabs' },
-    { label: 'Short clips',           platform: 'TikTok',   url: '' },   // TODO Zero: profile URL
+    { label: 'Short clips',           platform: 'TikTok',   url: 'https://www.tiktok.com/@dangerzonelabs' },   // handle per TikTok's own emails to zer0@ ("Hey dangerzonelabs"), 2026-09-09
     { label: 'Professional profile',  platform: 'LinkedIn', url: '' },   // TODO Zero: profile URL
   ];
   // Twitch requires every host that embeds the player to be listed as a parent.
