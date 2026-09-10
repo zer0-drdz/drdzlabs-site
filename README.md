@@ -52,6 +52,6 @@ after the next Jan 1, then exact days/hh:mm:ss to that Jan 1.
 v3.5 (same evening): top is boot line → wordmark → [021002 | timer] on one row → feed → "Subscribe now". Timer =
 days:hh:mm:ss.hh (days is the top unit, no years, no labels, hundredths). "On Twitch since October 2011" moved to
 the footer. "Watch the stream" removed (it duplicated the LIVE NOW chip); replaced by "Join the community", a Discord
-button that renders only when `DISCORD` in the config has an invite URL (none exists yet; the server is invite-only
-per the 09-07 community report). Chip wording: LIVE NOW · Episodes and Lab Logs · Short Clips · Professional Profile.
+button. `DISCORD` = https://discord.gg/gQPdDVF4JF (never-expire invite from Zero 09-09; resolves to "DangerZone
+Laboratories", verified via the invite API, expires_at null). Chip wording: LIVE NOW · Episodes and Lab Logs · Short Clips · Professional Profile.
 Verified at 1280x900: the Subscribe button sits above the fold.
