@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DangerZoneLabs</title>
-<meta name="description" content="DangerZoneLabs. One person, one AI operations layer, one channel that never goes dark. On Twitch since 2011.">
+<meta name="description" content="DangerZoneLabs. Zero on air, 002 at the controls. On Twitch since 2011.">
 <meta property="og:title" content="DangerZoneLabs">
-<meta property="og:description" content="One person, one AI operations layer, one channel that never goes dark. On Twitch since 2011.">
+<meta property="og:description" content="Zero on air, 002 at the controls. On Twitch since 2011.">
 <meta property="og:url" content="https://drdzlabs.com/">
 <meta name="theme-color" content="#07070a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,32 +30,23 @@
     animation:breathe 9s ease-in-out infinite}
   @keyframes breathe{0%,100%{opacity:.75}50%{opacity:1}}
   a{color:inherit;text-decoration:none}
-  main{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:56px 20px 64px;text-align:center}
+  main{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:30px 20px 56px;text-align:center}
 
-  .boot{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--dim);min-height:16px;margin-bottom:22px}
+  .boot{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--dim);min-height:16px;margin-bottom:6px}
   .boot::after{content:"";display:inline-block;width:7px;height:13px;margin-left:3px;vertical-align:-2px;background:var(--amber);animation:blink 1.1s steps(1) infinite}
   @keyframes blink{50%{opacity:0}}
 
-  .pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;border:1px solid var(--edge);background:var(--glass);
-    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-  .pill i{width:6px;height:6px;border-radius:50%;background:var(--amber);animation:ping 2.4s ease-out infinite}
-  @keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,181,46,.55)}100%{box-shadow:0 0 0 11px rgba(255,181,46,0)}}
-  .pill b{color:var(--ink);font-weight:500}
-  .pill span{color:var(--dim)}
-
-  h1{margin:22px 0 10px;padding:0 .04em .14em;font-size:clamp(42px,7.6vw,80px);line-height:1.08;font-weight:800;letter-spacing:-.04em;
+  h1{margin:0 0 12px;padding:0 .04em .12em;font-size:clamp(42px,7.6vw,80px);line-height:1.06;font-weight:800;letter-spacing:-.04em;
     background:linear-gradient(180deg,var(--cream) 0%,var(--gold) 52%,var(--amber) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
     filter:drop-shadow(0 0 28px rgba(255,181,46,.18))}
-  .lede{margin:0 auto 34px;max-width:640px;font-size:clamp(17px,2.2vw,20px);line-height:1.5;color:var(--ink);font-weight:500;opacity:.92}
 
-  .code{margin:0 auto 22px;font-family:var(--mono);font-weight:500;font-size:clamp(20px,3.4vw,30px);letter-spacing:.42em;color:var(--ink);
-    text-shadow:0 0 22px rgba(255,217,122,.22)}
+  /* code + timer, one row */
+  .row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 28px;margin:0 auto 20px}
+  .code{margin:0;font-family:var(--mono);font-weight:500;font-size:clamp(20px,3.2vw,28px);letter-spacing:.42em;padding-left:.42em;color:var(--ink);text-shadow:0 0 22px rgba(255,217,122,.22)}
   .code .z{color:var(--muted)}
   .code .s{color:var(--dim);letter-spacing:0;margin:0 .1em}
-
-  .tminus{display:inline-block;margin:0 auto 28px;padding:10px 22px;border-radius:10px;border:1px solid var(--edge);background:var(--glass);
-    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-family:var(--mono)}
-  .tminus b{font-weight:500;font-size:clamp(17px,2.8vw,22px);letter-spacing:.08em;color:var(--gold);font-variant-numeric:tabular-nums;text-shadow:0 0 18px rgba(255,181,46,.28)}
+  .tminus{display:inline-block;margin:0;padding:9px 18px;border-radius:10px;border:1px solid var(--edge);background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-family:var(--mono)}
+  .tminus b{font-weight:500;font-size:clamp(16px,2.4vw,21px);letter-spacing:.06em;color:var(--gold);font-variant-numeric:tabular-nums;text-shadow:0 0 18px rgba(255,181,46,.28)}
 
   /* HUD frame */
   .hud{position:relative;margin:0 auto;padding:12px;border-radius:16px;border:1px solid var(--edge);
@@ -76,12 +67,13 @@
   .player::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:10px;
     background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);mix-blend-mode:overlay;opacity:.5}
 
-  .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:26px 0 54px}
-  .btn{display:inline-flex;align-items:center;padding:14px 26px;border-radius:999px;font-size:15px;font-weight:600;transition:transform .18s,box-shadow .18s,border-color .18s}
+  .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:18px 0 46px}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:14px 26px;border-radius:999px;font-size:15px;font-weight:600;transition:transform .18s,box-shadow .18s,border-color .18s,background .18s}
   .btn.primary{color:#171204;background:linear-gradient(180deg,var(--gold),var(--amber));box-shadow:0 8px 30px rgba(255,181,46,.28),inset 0 1px 0 rgba(255,255,255,.35)}
   .btn.primary:hover{transform:translateY(-1px);box-shadow:0 12px 44px rgba(255,181,46,.45),inset 0 1px 0 rgba(255,255,255,.35)}
-  .btn.ghost{color:var(--ink);border:1px solid var(--edge);background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-  .btn.ghost:hover{transform:translateY(-1px);border-color:var(--edge-hot)}
+  .btn.discord{--c:#5865F2;color:var(--ink);border:1px solid color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 14%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .btn.discord::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+  .btn.discord:hover{transform:translateY(-1px);border-color:var(--c);background:color-mix(in srgb,var(--c) 24%,transparent);box-shadow:0 8px 26px color-mix(in srgb,var(--c) 30%,transparent)}
 
   .elsewhere{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
   .chip{--c:#ffd97a;--c2:var(--c);display:inline-flex;align-items:center;gap:10px;padding:11px 18px 11px 14px;border-radius:999px;font-size:14px;font-weight:500;color:var(--ink);
@@ -90,13 +82,15 @@
   .chip::before{content:"";width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--c),var(--c2));box-shadow:0 0 10px color-mix(in srgb,var(--c) 70%,transparent)}
   .chip:hover{border-color:var(--c);background:color-mix(in srgb,var(--c) 18%,transparent);transform:translateY(-1px);box-shadow:0 8px 26px color-mix(in srgb,var(--c) 22%,transparent)}
   .chip svg{width:12px;height:12px;opacity:.6}
+  .chip.caps{letter-spacing:.08em;font-weight:600}
 
-  .continues{margin:46px auto 0;font-family:'Bahnschrift','DIN Alternate','Roboto Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:15px;letter-spacing:.22em;text-transform:uppercase;
+  .continues{margin:44px auto 0;font-family:'Bahnschrift','DIN Alternate','Roboto Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:15px;letter-spacing:.22em;text-transform:uppercase;
     background:linear-gradient(90deg,#FFECB2,#F0C878,#CD9B46);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(240,200,120,.25))}
 
-  footer{margin-top:64px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+  footer{margin-top:40px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);line-height:2}
   footer a{color:var(--muted);text-transform:none;letter-spacing:0} footer a:hover{color:var(--gold)}
   footer .dot{margin:0 10px;color:var(--edge-hot)}
+  footer .h{text-transform:none;letter-spacing:.02em}
 
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -105,12 +99,12 @@
 <main>
   <div class="boot" id="boot" aria-hidden="true"></div>
 
-  <div class="pill"><i></i><b id="since">On Twitch since 2011</b></div>
-
   <h1>DangerZoneLabs</h1>
-  <p class="code" id="code" aria-label="Zero Two, 002"></p>
 
-  <div class="tminus" aria-label="Seconds until New Year's 2100, Pacific time"><b id="t2100">----------.--</b></div>
+  <div class="row">
+    <p class="code" id="code" aria-label="Zero Two, 002"></p>
+    <div class="tminus" aria-label="Days, hours, minutes, seconds and hundredths until New Year's 2100, Pacific time"><b id="t2100">-----:--:--:--.--</b></div>
+  </div>
 
   <div class="hud">
     <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
@@ -122,38 +116,45 @@
     <div class="player" id="player"></div>
   </div>
 
-  <div class="cta">
-    <a class="btn primary" id="sub" href="#" target="_blank" rel="noopener">Subscribe to the stream</a>
-    <a class="btn ghost" id="watch" href="#" target="_blank" rel="noopener">Watch the stream</a>
+  <div class="cta" id="cta">
+    <a class="btn primary" id="sub" href="#" target="_blank" rel="noopener">Subscribe now</a>
   </div>
 
   <nav class="elsewhere" id="elsewhere" aria-label="Elsewhere"></nav>
 
   <div class="continues">The stream continues&hellip;</div>
 
-  <footer>Interface 002<span class="dot">&middot;</span><span style="text-transform:none;letter-spacing:.02em">DrDangerZone</span><span class="dot">&middot;</span>San Francisco<span class="dot">&middot;</span><a href="mailto:zer0@drdzlabs.com">zer0@drdzlabs.com</a></footer>
+  <footer>Interface 002<span class="dot">&middot;</span><span class="h">DrDangerZone</span><span class="dot">&middot;</span><span id="since">On Twitch since 2011</span><span class="dot">&middot;</span>San Francisco<span class="dot">&middot;</span><a href="mailto:zer0@drdzlabs.com">zer0@drdzlabs.com</a></footer>
 </main>
 
 <script src="https://player.twitch.tv/js/embed/v1.js"></script>
 <script>
   // ---- CONFIG: every link and every fact on the page lives here. ----
   const CHANNEL = 'drdangerzone';
-  const SINCE = { year: 2011, month: 'October' };   // Twitch Helix users.created_at = 2011-10-21 (read 2026-09-09)
-  const CODE  = '021002';                             // Zero's line, verbatim (2026-09-09). Put a '/' wherever he wants the divider, e.g. '02/1002'.
+  const SINCE   = { year: 2011, month: 'October' };  // Twitch Helix users.created_at = 2011-10-21 (read 2026-09-09)
+  const CODE    = '021002';                           // Zero's line, verbatim (2026-09-09). Put a '/' wherever he wants the divider, e.g. '02/1002'.
+  const DISCORD = '';                                 // TODO Zero: server invite URL. Empty = "Join the community" button not rendered (server is invite-only per the 09-07 community report).
   // Descriptive labels, not platform names. Platform goes in the hover title / aria-label only. Empty url = not rendered.
   // color = the platform's brand color (chip tint + dot). TikTok carries its two-color pair.
   const ELSEWHERE = [
-    { label: 'The live stream',       platform: 'Twitch',   color: '#9146FF',                  url: 'https://www.twitch.tv/drdangerzone' },
-    { label: 'Episodes and lab logs', platform: 'YouTube',  color: '#FF0033',                  url: 'https://www.youtube.com/@DangerZoneLabs' },
-    { label: 'Short clips',           platform: 'TikTok',   color: '#25F4EE', color2: '#FE2C55', url: 'https://www.tiktok.com/@dangerzonelabs' },   // handle per TikTok's own emails to zer0@ ("Hey dangerzonelabs"), 2026-09-09
-    { label: 'Professional profile',  platform: 'LinkedIn', color: '#0A66C2',                  url: 'https://www.linkedin.com/in/jwoodblack' },   // slug from Zero, 2026-09-09
+    { label: 'LIVE NOW',              caps: true, platform: 'Twitch',   color: '#9146FF',                    url: 'https://www.twitch.tv/drdangerzone' },
+    { label: 'Episodes and Lab Logs',             platform: 'YouTube',  color: '#FF0033',                    url: 'https://www.youtube.com/@DangerZoneLabs' },
+    { label: 'Short Clips',                       platform: 'TikTok',   color: '#25F4EE', color2: '#FE2C55', url: 'https://www.tiktok.com/@dangerzonelabs' },   // handle per TikTok's own emails to zer0@ ("Hey dangerzonelabs"), 2026-09-09
+    { label: 'Professional Profile',              platform: 'LinkedIn', color: '#0A66C2',                    url: 'https://www.linkedin.com/in/jwoodblack' },   // slug from Zero, 2026-09-09
   ];
   // Twitch requires every host that embeds the player to be listed as a parent.
   const PARENTS = ['drdzlabs.com', 'www.drdzlabs.com', 'zer0-drdz.github.io', 'localhost', '127.0.0.1'];
 
   document.getElementById('since').textContent = 'On Twitch since ' + SINCE.month + ' ' + SINCE.year;
-  document.getElementById('sub').href   = 'https://www.twitch.tv/subs/' + CHANNEL;
-  document.getElementById('watch').href = 'https://www.twitch.tv/' + CHANNEL;
+  document.getElementById('sub').href = 'https://www.twitch.tv/subs/' + CHANNEL;
+
+  // Join the community (Discord) — only when an invite exists.
+  (function () {
+    if (!DISCORD) return;
+    const a = document.createElement('a');
+    a.className = 'btn discord'; a.href = DISCORD; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Join the community';
+    document.getElementById('cta').appendChild(a);
+  })();
 
   // Boot line: flavor, not a claim.
   (function () {
@@ -167,13 +168,20 @@
     el.innerHTML = [...CODE].map(ch => ch === '0' ? '<span class="z">0</span>' : ch === '/' ? '<span class="s">/</span>' : ch).join('');
   })();
 
-  // Seconds until New Year's 2100, Pacific time (2100-01-01 00:00 PST = 08:00 UTC). No label, hundredths, every frame.
+  // Countdown to New Year's 2100, Pacific time (2100-01-01 00:00 PST = 08:00 UTC).
+  // days:hh:mm:ss.hh — days is the top unit (no years), standard partitioning, no labels, hundredths, every frame.
   (function () {
-    const el = document.getElementById('t2100'), target = Date.UTC(2100, 0, 1, 8, 0, 0);
+    const el = document.getElementById('t2100'), target = Date.UTC(2100, 0, 1, 8, 0, 0), pad = n => String(n).padStart(2, '0');
     let last = '';
     (function frame(){
-      const s = Math.max(0, (target - Date.now()) / 1000).toFixed(2);
-      if (s !== last) { el.textContent = s; last = s; }
+      let ms = Math.max(0, target - Date.now());
+      const d = Math.floor(ms / 86400000); ms -= d * 86400000;
+      const h = Math.floor(ms / 3600000);  ms -= h * 3600000;
+      const m = Math.floor(ms / 60000);    ms -= m * 60000;
+      const s = Math.floor(ms / 1000);     ms -= s * 1000;
+      const c = Math.floor(ms / 10);
+      const t = d + ':' + pad(h) + ':' + pad(m) + ':' + pad(s) + '.' + pad(c);
+      if (t !== last) { el.textContent = t; last = t; }
       requestAnimationFrame(frame);
     })();
   })();
@@ -208,7 +216,7 @@
     const arrow = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9L9 3M4 3h5v5"/></svg>';
     ELSEWHERE.filter(s => s.url).forEach(s => {
       const a = document.createElement('a');
-      a.className = 'chip'; a.href = s.url; a.target = '_blank'; a.rel = 'noopener';
+      a.className = 'chip' + (s.caps ? ' caps' : ''); a.href = s.url; a.target = '_blank'; a.rel = 'noopener';
       a.title = s.platform; a.setAttribute('aria-label', s.label + ' on ' + s.platform);
       a.style.setProperty('--c', s.color); a.style.setProperty('--c2', s.color2 || s.color);
       a.innerHTML = s.label + arrow; nav.appendChild(a);
