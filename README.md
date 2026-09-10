@@ -10,6 +10,13 @@ was made instead (Helix `created_at` 2011-10-21 → "On Twitch since October 201
 Twitch). The socials row uses descriptive labels ("The live stream", "Short clips"), not platform names;
 the platform lives in the hover title / aria-label. Facebook dropped.
 
+v3.1 (same evening): footer name is the Twitch handle exactly, `DrDangerZone`. TikTok = @dangerzonelabs
+(receipt: TikTok's own emails to zer0@ address him as "dangerzonelabs"). LinkedIn = linkedin.com/in/jwoodblack (Zero, in chat). All four socials filled.
+Lede is "One person, one AI, always on air." — "never goes dark" retired (too literal, and "channel" is wrong
+once there is more than one feed). Zero wants the perpetual-broadcast wording workshopped; this line is the
+placeholder. Future direction he raised: a second feed (the 002 stream) and a viewer-selectable multi-camera
+grid. Page side is a `FEEDS` array + a toggle; the cost is rig-side (one encode + upload per live channel).
+
 ## What is here
 - `index.html` — the whole site. One file, no build step. Every link and fact lives in the CONFIG block at the
   top of the script (`CHANNEL`, `SINCE`, `ELSEWHERE`, `PARENTS`); an empty `url` means the chip is not
